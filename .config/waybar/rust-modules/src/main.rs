@@ -4,7 +4,7 @@ mod language;
 mod mpris;
 
 fn main() {
-        common::die_with_parent();
+    common::die_with_parent();
 
     let mut args = std::env::args().skip(1);
     let code = match args.next().as_deref() {

@@ -10,13 +10,13 @@ use unicode_width::UnicodeWidthChar;
 
 use crate::common::{self, escape_markup};
 
-/// width
+/// Largura da janela de texto, em colunas
 const WIDTH: usize = 25;
-/// scroll interval
+/// Intervalo entre passos do scroll
 const TICK: Duration = Duration::from_millis(200);
-/// ticks
+/// Quantos ticks o texto fica parado no começo antes de rolar (8 × 200 ms ≈ 1,6 s)
 const HOLD_TICKS: u32 = 8;
-/// separator
+/// Emendado entre o fim do texto e o começo da próxima volta
 const SEPARATOR: &str = "   •   ";
 
 const ICON_PLAYING: &str = "\u{f0387} \u{f04c}";
@@ -91,6 +91,7 @@ impl State {
         match event {
             Event::Track { status, text } => {
                 if text != self.text {
+                    // Música nova: volta pro começo e espera um pouco antes de rolar
                     self.text = text;
                     self.offset = 0;
                     self.hold = HOLD_TICKS;

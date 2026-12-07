@@ -8,9 +8,9 @@ use std::rc::Rc;
 const CSS: &str = include_str!("style.css");
 
 // Horizontal position of the flyout, in px from the left edge of the screen
-const MARGIN_LEFT: i32 = 1262;
+const MARGIN_LEFT: i32 = 1362;
 // Gap between the flyout and the bar, tuned by eye
-const MARGIN_BOTTOM: i32 = 7;
+const MARGIN_TOP: i32 = 7;
 
 // Font Awesome glyphs.
 const ICON_MUTED: &str = "\u{f026}";
@@ -84,9 +84,9 @@ fn build_ui(app: &Application) {
     // Layer-shell setup: overlay surface anchored to the bottom-left corner
     window.init_layer_shell();
     window.set_layer(Layer::Overlay);
-    window.set_anchor(Edge::Bottom, true);
+    window.set_anchor(Edge::Top, true);
     window.set_anchor(Edge::Left, true);
-    window.set_margin(Edge::Bottom, MARGIN_BOTTOM);
+    window.set_margin(Edge::Top, MARGIN_TOP);
     window.set_margin(Edge::Left, MARGIN_LEFT);
     // Exclusive keyboard grab
     window.set_keyboard_mode(KeyboardMode::Exclusive);
