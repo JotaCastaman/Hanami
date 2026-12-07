@@ -37,7 +37,7 @@ window {
     location: northwest;
     anchor: northwest;
     x-offset: 10px;
-    y-offset: 550px;
+    y-offset: 7px;
     width: 320px;
     height: 490px;
     border-radius: @b-radius;
