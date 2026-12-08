@@ -185,7 +185,7 @@ for_window [app_id="spotify"] opacity 0.85
 for_window [app_id="Firefox"] opacity 0.85
 
 # Steam
-for_window [app_id="steam"] opacity 0.85
+for_window [class="^[Ss]team$"] opacity 0.85
 
 # Zed
 for_window [app_id="dev.zed.Zed"] opacity 0.85
